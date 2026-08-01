@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Software Garden | Premier Software & IT Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-light: rgba(16, 185, 129, 0.1);
+      --dark-bg: #0f172a;
+      --card-bg: #1e293b;
+      --surface: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --border-radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* --- Common Section Styles --- */
+    section {
+      padding: 6rem 5% 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-title p {
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    /* --- Hero / Home Section --- */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8rem;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-bg);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.8));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .stat-box {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-box:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* --- About Section & Advantages --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .advantages-container {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .adv-card {
+      background: var(--dark-bg);
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .adv-card:hover {
+      transform: translateX(5px);
+      background: var(--surface);
+    }
+
+    /* --- Expertise In --- */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .expertise-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .expertise-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .expertise-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* --- Softwares / Products --- */
+    .filter-search {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      max-width: 500px;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--card-bg);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-bar:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .software-pill {
+      background: var(--card-bg);
+      padding: 1rem 1.2rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .software-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.03);
+      cursor: pointer;
+    }
+
+    /* --- Contact --- */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-icon {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.8rem;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--dark-bg);
+      color: #fff;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #080d1a;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #home {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .about-grid, .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none; /* Can be expanded for mobile drawer */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#home" class="logo">Software <span>Garden</span></a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise In</a></li>
+      <li><a href="#softwares">Products/Softwares</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Get Started</a>
+  </nav>
+
+  <!-- 1. Home Section -->
+  <section id="home">
+    <div class="hero-content">
+      <span class="hero-badge">14+ Years of Tech Innovation</span>
+      <h1>Empowering Businesses with <span>Smart Software</span> Solutions</h1>
+      <p>Custom software design, website development, readymade ERP applications, and professional IT training tailor-made for organizations across Bangladesh.</p>
+      <div class="hero-buttons">
+        <a href="#softwares" class="nav-btn">Explore Softwares</a>
+        <a href="#contact" class="btn-secondary">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glass-card">
+        <div class="stat-box">
+          <div class="stat-number">14+</div>
+          <div class="stat-text">Years of Proven Expertise in Bangladesh</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">40+</div>
+          <div class="stat-text">Customizable Management Systems Ready</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">100%</div>
+          <div class="stat-text">Data Security & Reliable Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About Section -->
+  <section id="about">
+    <div class="section-title">
+      <p>Who We Are</p>
+      <h2>About Software Garden</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>14 Years of Operational Excellence</h3>
+        <p>Software Garden has been working for about 14 years developing robust, tailor-made, and readymade software solutions for various types of organizations all over Bangladesh.</p>
+        <p>Our focus is driving operational efficiency, simplifying daily business tasks, reducing labor costs, and enabling businesses to make profitable, data-backed decisions.</p>
+      </div>
+      <div class="glass-card">
+        <h3>Why Choose Our Software?</h3>
+        <p style="margin-top: 0.5rem; color: var(--text-muted);">
+          From real-time inventory updates to automated invoice generation, our systems remove unnecessary manual workload so you can focus on scale.
+        </p>
+      </div>
+    </div>
+
+    <!-- Advantages Subsection -->
+    <div class="advantages-container">
+      <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 0.5rem;">Key Business Advantages</h3>
+      <p style="text-align: center; color: var(--text-muted);">কীভাবে আমাদের সফটওয়্যার আপনার ব্যবসাকে সমৃদ্ধ করবে</p>
+      
+      <div class="advantages-grid" id="advantagesGrid">
+        <!-- Injected via JS for clean rendering -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Expertise In Section -->
+  <section id="expertise">
+    <div class="section-title">
+      <p>Services & Training</p>
+      <h2>We Are Expertise In</h2>
+    </div>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="expertise-icon">🌐</div>
+        <h3>Dynamic Website</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Modern, fast, and feature-rich web portals.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">💻</div>
+        <h3>Website Design & Development</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Responsive UI/UX designs crafted to attract clients.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">⚙️</div>
+        <h3>Software Design & Development</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Scalable architecture tailored to your unique workflow.</p>
+      </div>
+      <!-- <div class="expertise-card"> -->
+        <!-- <div class="expertise-icon">🎨</div> -->
+        <!-- <h3>Graphics Design</h3> -->
+        <!-- <p style="color: var(--text-muted); font-size: 0.9rem;">Creative branding, logos, and visual identity materials.</p> -->
+      <!-- </div> -->
+      <div class="expertise-card">
+        <div class="expertise-icon">📦</div>
+        <h3>Readymade Software</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Turnkey management platforms ready for deployment.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🚀</div>
+        <h3>Rapid Programming Course</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Accelerated practical coding courses for engineers.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">📊</div>
+        <h3>Professional Excel Training</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Master data modeling, reporting, and automation.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🖥️</div>
+        <h3>Computer Fundamentals</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Foundational digital literacy for modern workplaces.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🛠️</div>
+        <h3>HTML & CSS</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Front-end web development core fundamentals.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🔷</div>
+        <h3>Microsoft ASP.NET Course</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Enterprise web application development training.</p>
+      </div>
+	  <div class="expertise-card">
+        <div class="expertise-icon">🔷</div>
+        <h3>MS Sql Server</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Become an expert on SQL.</p>
+      </div>
+	  <div class="expertise-card">
+        <div class="expertise-icon">🔷</div>
+        <h3>Development with Blazor</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Development by Blazor WebAssembly, Blazor Server & Blazor Hybrid</p>
+      </div>
+	  	  <div class="expertise-card">
+        <div class="expertise-icon">🔷</div>
+        <h3>Become Angular Developer</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Learn & Develop front-end framework by Angular</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Products / Softwares Section -->
+  <section id="softwares">
+    <div class="section-title">
+      <p>Solutions Catalog</p>
+      <h2>Management System Softwares</h2>
+    </div>
+
+    <div class="filter-search">
+      <input type="text" id="softwareSearch" class="search-bar" placeholder="Search software (e.g., Hospital, POS, Pharmacy, School)...">
+    </div>
+
+    <div class="software-grid" id="softwareGrid">
+      <!-- Generated automatically via JS -->
+    </div>
+  </section>
+
+  <!-- 5. Contact Section -->
+  <section id="contact">
+    <div class="section-title">
+      <p>Get In Touch</p>
+      <h2>Contact Us</h2>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Software Garden</h3>
+        <p>Ready to automate and elevate your business operations? Reach out or visit our office today.</p>
+        
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Office Address</strong>
+            <p>34 Zoo Road (2nd Floor), Mirpur-1, Dhaka-1216</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <strong>Support & Inquiries</strong>
+            <p>Available Saturday - Thursday (8:00 AM - 11:00 PM)</p>
+			<p style="font-weight:bold">Contact: +88 01912-208352</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.');">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name or Company Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Phone Number" required>
+        </div>
+        <div class="form-group">
+          <textarea rows="4" placeholder="Which software solution or course are you interested in?" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Software Garden. All Rights Reserved. Serving Organizations Across Bangladesh for 14 Years.</p>
+  </footer>
+
+  <!-- Script for Interactive Components -->
+  <script>
+    // List of Advantages (Bilingual as provided)
+    const advantages = [
+      "১. প্রতিদিনের আয় -ব্যায় হিসাব রাখা",
+      "২. কাস্টমার ও প্রোডাক্ট গুলোকে এক সাথে দেখা",
+      "৩. কাজের গতি দ্রুত করে",
+      "৪. কাজের স্বচ্ছতা আনে",
+      "৫. সঠিক ও নির্ভুল ডাটা পাওয়া",
+      "৬. সঠিক-সহজ কর্মপরিকল্পনা নিতে সহায়তা করে",
+      "৭. ডাটা সিকিউরিটি নিশ্চিত করে",
+      "৮. দ্রুত সময়ে রিপোর্ট নিতে পারা যায়",
+      "৯. দৈনিক/সাপ্তাহিক/মাসিক/বাৎসরিক কাস্টম তারিখ ভিত্তিক রিপোর্ট",
+      "Real-time Inventory Visibility",
+      "Automatic Stock Update on Sales/Purchase",
+      "Automatic Invoice Generation & Serial Tracking",
+      "Reorder Level Alerts & Expiry Tracking",
+      "Area-wise Sales & Due Reports",
+      "Sales Forecasting & Demand Planning",
+      "Improved Employee Productivity"
+    ];
+
+    // List of Softwares
+    const softwareList = [
+      "Association MS", "Auto Rice Mill MS", "Bakery MS", "Brick Field MS", 
+      "Business Directory", "Computer / Mobile Accessories", "Dairy Farms MS", 
+      "Electronics Store MS", "Export-Import Software", "Factory Management", 
+      "Fast Food MS", "Fisheries MS", "Furniture Shop MS", "Garments MS", 
+      "Gyms & Fitness MS", "Hospital / Clinic / Diagnostic Center", "Hotel Reservation & Booking", 
+      "HR & Payroll Management System", "Ice Cream Factory MS", "Inventory Management System", 
+      "Jewelry Shop MS", "Madrasa MS", "Park Management", "Petrol Pump MS", 
+      "Pharmacy MS", "Plastic Material Production", "Poultry Farm MS", "Restaurant POS", 
+      "Sanitary Shop MS", "School / Kindergarten / College MS", "Security Force Company", 
+      "Stationary Shop MS", "Super Shop POS", "Tailor Shop MS", "Toy Shop MS", 
+      "Vehicle & Fleet MS", "Warehouse / Godown MS", "Workshop MS", "Customer Relationship (CRM)", 
+      "Microcredit & Microfinance MS", "Student Online Attendance", "REMS (Real Estate MS)", 
+      "Online Hotel/Air/Train/Bus Ticket Booking", "Online Shopping Portal", "Help Desk Management", 
+      "Project Survey Software", "Mobile Apps Development", "Supply Chain Management System"
+    ];
+
+    // Populate Advantages
+    const advGrid = document.getElementById('advantagesGrid');
+    advantages.forEach(adv => {
+      const card = document.createElement('div');
+      card.className = 'adv-card';
+      card.innerHTML = `<span style="color:var(--primary); font-weight:bold;">✓</span> <span>${adv}</span>`;
+      advGrid.appendChild(card);
+    });
+
+    // Populate Softwares
+    const softGrid = document.getElementById('softwareGrid');
+    function renderSoftwares(filter = '') {
+      softGrid.innerHTML = '';
+      const filtered = softwareList.filter(item => item.toLowerCase().includes(filter.toLowerCase()));
+      
+      if(filtered.length === 0) {
+        softGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">No software matching "${filter}"</p>`;
+        return;
+      }
+
+      filtered.forEach(soft => {
+        const pill = document.createElement('div');
+        pill.className = 'software-pill';
+        pill.innerText = soft;
+        softGrid.appendChild(pill);
+      });
+    }
+
+    renderSoftwares();
+
+    // Search Filter Event
+    document.getElementById('softwareSearch').addEventListener('input', (e) => {
+      renderSoftwares(e.target.value);
+    });
+
+    // Smooth Active Nav Highlighting on Scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section');
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 150) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href').includes(current)) {
+          a.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
